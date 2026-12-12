@@ -1,8 +1,8 @@
-import NodeTest.nodeTest as NT
+from NodeTest import *
 
 
 try:
-    rootNode = NT.Node(100)
+    rootNode = Node(100)
     print(rootNode.Value())
     rootNode.LeftAdd(10)
     rootNode.LeftAdd(15)
