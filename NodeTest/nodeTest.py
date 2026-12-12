@@ -15,16 +15,14 @@ class Node():
         if self.__Right is None:
             self.__Right=Node(value_)
             return True
-        else:
-            raise AttributeError(f"Node Leaf Right currently exists, cannot overwrite. Failed trying to insert value {str(value_)}")
+        return False
             
             
     def LeftAdd(self, value_):
         if self.__Left is None:
             self.__Left=Node(value_)
             return True
-        else:
-            raise AttributeError(f"Node Leaf Left currently exists, cannot overwrite. Failed trying to insert value {str(value_)}")
+        return False
             
             
     def Value(self):
