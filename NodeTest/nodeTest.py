@@ -3,8 +3,22 @@ class Node():
         self.__value=value_
         self.__Left=None
         self.__Right=None
+        self.Left = None
+        self.Right = None
         
-        
+    
+    def __setattr__(self, name, value):
+        if name == "Left" and isinstance(value, Node):
+            super().__setattr__(name, value)
+            self.__Left = self.Left
+            return
+        if name == "Right" and isinstance(value, Node):
+            super().__setattr__(name, value)
+            self.__Right = self.Right
+            return
+        if name != "Left" and name != "Right":
+            super().__setattr__(name, value)
+            
     def Right(self):
         return self.__Right
         
