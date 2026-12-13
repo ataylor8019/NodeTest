@@ -88,3 +88,6 @@ def testRight_2():
 
 testLeftAdd_1()
 testRightAdd_1()
+
+testLeftAdd_2()
+testRightAdd_2()
