@@ -18,6 +18,51 @@ class Node():
             # return
         # if name != "Left" and name != "Right":
             # super().__setattr__(name, value)
+    
+    def __isNotNode(self, value_):
+        if isinstance(value_, int):
+            return True
+            
+        if isinstance(value_, float):
+            return True
+    
+        if isinstance(value_, complex):
+            return True
+
+        if isinstance(value_, list):
+            return True
+
+        if isinstance(value_, tuple):
+            return True
+
+        if isinstance(value_, range):
+            return True
+
+        if isinstance(value_, dict):
+            return True
+
+        if isinstance(value_, set):
+            return True
+
+        if isinstance(value_, frozenset):
+            return True
+
+        if isinstance(value_, bool):
+            return True
+
+        if isinstance(value_, bytes):
+            return True
+
+        if isinstance(value_, bytearray):
+            return True
+
+        if isinstance(value_, memoryview):
+            return True            
+        
+        if isinstance(value_, Node):
+            return False
+            
+        return False
             
     def Right(self):
         return self.__Right
@@ -26,7 +71,11 @@ class Node():
         return self.__Left
         
     def RightAdd(self, value_):
-        self.__Right=value_
+        makeNode = self.__isNotNode(value_)
+        if makeNode: 
+            self.__Right=Node(value_)
+        else:
+            self.__Right=value_
         # if self.__Right is None:
             # self.__Right=Node(value_)
             # return True
@@ -34,7 +83,11 @@ class Node():
             
             
     def LeftAdd(self, value_):
-        self.__Left=value_
+        makeNode = self.__isNotNode(value_)
+        if makeNode: 
+            self.__Left=Node(value_)
+        else:
+            self.__Left=value_
         # if self.__Left is None:
             # self.__Left=Node(value_)
             # return True
